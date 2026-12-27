@@ -6,7 +6,7 @@ FLAGS := DEFS=""
 LDFLAGS := -static-libstdc++
 
 all: download_test extract_test
-	$(MAKE) -j$(HOST_NCPU) -C $(SRC_NAME)
+	$(MAKE) -j$(HOST_NCPU) -C $(SRC_NAME) LDLIBS="-Wl,-Bstatic -latomic -Wl,-Bdynamic"
 
 download_test:
 	( if [ ! -f $(SRC_NAME).tar.gz ]; then \
