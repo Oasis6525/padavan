@@ -1,5 +1,5 @@
-SRC_NAME = ZeroTierOne-1.10.6
-SRC_URL = https://github.com/zerotier/ZeroTierOne/archive/refs/tags/1.10.6.tar.gz
+SRC_NAME = ZeroTierOne-1.16.2
+SRC_URL = https://github.com/zerotier/ZeroTierOne/archive/refs/tags/1.16.2.tar.gz
 
 THISDIR = $(shell pwd)
 FLAGS := DEFS=""
@@ -16,8 +16,6 @@ download_test:
 extract_test:
 	 if [ ! -d $(SRC_NAME) ] ; then \
 		tar xf $(SRC_NAME).tar.gz ; \
-		patch -d $(SRC_NAME) -p1 -i ../0007-add-cerrno-header-for-str-errno.patch ; \
-		patch -d $(SRC_NAME) -p1 -i ../0008-fix-compilation-for-arm_cortex-a7-neon.patch; \
 	 fi ;
 
 clean:
